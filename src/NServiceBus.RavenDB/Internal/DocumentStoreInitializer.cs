@@ -66,7 +66,7 @@
                 docStore.Initialize();
                 EnsureCompatibleServerVersion(docStore);
                 var useClusterWideTx = settings.GetOrDefault<bool>(RavenDbStorageSession.UseClusterWideTransactions);
-                EnsureClusterConfiguration(docStore, useClusterWideTx);
+                EnsureClusterConfiguration(docStore, useClusterWideTx, settings);
 
                 CreateIndexes(docStore);
             }
@@ -116,7 +116,7 @@
             {
                 return;
             }
-            
+
             using (var s = store.OpenSession())
             {
                 var databaseTopology = new GetDatabaseTopologyCommand();
