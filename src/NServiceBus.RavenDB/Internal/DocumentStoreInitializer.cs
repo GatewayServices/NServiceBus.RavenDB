@@ -111,6 +111,12 @@
 
         static void EnsureClusterConfiguration(IDocumentStore store, bool useClusterWideTransactions)
         {
+            var skip = settings.GetOrDefault<bool>(DoNotEnsureClusterConfiguration);
+            if (skip)
+            {
+                return;
+            }
+            
             using (var s = store.OpenSession())
             {
                 var databaseTopology = new GetDatabaseTopologyCommand();
@@ -134,5 +140,6 @@
         IDocumentStore docStore;
         bool isInitialized;
         static readonly ILog Logger = LogManager.GetLogger(typeof(DocumentStoreInitializer));
+        internal const string DoNotEnsureClusterConfiguration = "RavenDB.DoNotEnsureClusterConfiguration";
     }
 }
