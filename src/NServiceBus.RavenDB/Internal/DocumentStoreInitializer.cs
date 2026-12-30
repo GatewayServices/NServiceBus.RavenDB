@@ -109,7 +109,7 @@
             }
         }
 
-        static void EnsureClusterConfiguration(IDocumentStore store, bool useClusterWideTransactions)
+        static void EnsureClusterConfiguration(IDocumentStore store, bool useClusterWideTransactions, IReadOnlySettings settings)
         {
             var skip = settings.GetOrDefault<bool>(DoNotEnsureClusterConfiguration);
             if (skip)
